@@ -12,6 +12,13 @@ jobs:
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=. pytest -q
       - run: docker build -t queueforge:${{ github.sha }} .
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: queueforge:${{ github.sha }}
+          format: table
+          exit-code: '0'
   security:
     runs-on: ubuntu-latest
     permissions: {contents: read, security-events: write}
