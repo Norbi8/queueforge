@@ -1,0 +1,9 @@
+- name: Prepare QueueForge host prerequisites
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Ensure project documentation directory exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../runtime-data"
+        state: directory
+        mode: '0755'

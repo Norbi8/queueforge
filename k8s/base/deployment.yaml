@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: queueforge-api, namespace: queueforge}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: queueforge-api}}
+  template:
+    metadata: {labels: {app: queueforge-api}}
+    spec:
+      containers:
+        - name: api
+          image: queueforge:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: DATABASE_URL, value: 'postgresql+psycopg://queueforge:queueforge@postgres:5432/queueforge'}
+            - {name: REDIS_URL, value: 'redis://redis:6379/0'}
+          readinessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 10}

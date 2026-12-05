@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: queueforge
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CHANGE-ME/queueforge.git
+    targetRevision: main
+    path: helm/queueforge
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: queueforge
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
