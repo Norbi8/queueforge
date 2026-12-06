@@ -6,12 +6,15 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/CHANGE-ME/queueforge.git
+    repoURL: https://github.com/Norbi8/queueforge.git
     targetRevision: main
     path: helm/queueforge
   destination:
     server: https://kubernetes.default.svc
     namespace: queueforge
   syncPolicy:
-    automated: {prune: true, selfHeal: true}
-    syncOptions: [CreateNamespace=true]
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
