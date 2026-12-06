@@ -1,9 +1,26 @@
 replicaCount: 1
+
 image:
-  repository: queueforge
+  repository: queueforge-api
   tag: latest
   pullPolicy: IfNotPresent
+
+worker:
+  replicaCount: 1
+  image:
+    repository: queueforge-worker
+    tag: latest
+    pullPolicy: IfNotPresent
+
 service:
   type: ClusterIP
   port: 80
+
 containerPort: 8000
+
+database:
+  secretName: queueforge-db
+  secretKey: DATABASE_URL
+
+redis:
+  url: redis://redis:6379/0

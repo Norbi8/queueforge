@@ -5,15 +5,32 @@ metadata:
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
-    matchLabels: {app: {{ .Release.Name }}-api}
+    matchLabels:
+      app: {{ .Release.Name }}-api
   template:
     metadata:
-      labels: {app: {{ .Release.Name }}-api}
+      labels:
+        app: {{ .Release.Name }}-api
     spec:
       containers:
         - name: api
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          ports: [{containerPort: {{ .Values.containerPort }}}]
-          readinessProbe: {httpGet: {path: /health, port: {{ .Values.containerPort }}}}
-          livenessProbe: {httpGet: {path: /health, port: {{ .Values.containerPort }}}}
+          ports:
+            - containerPort: {{ .Values.containerPort }}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: {{ .Values.database.secretKey }}
+            - name: REDIS_URL
+              value: {{ .Values.redis.url | quote }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.containerPort }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.containerPort }}
