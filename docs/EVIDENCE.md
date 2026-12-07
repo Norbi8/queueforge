@@ -23,3 +23,106 @@ A következő folyamat sikeresen tesztelve lett:
 2. A feladat létrejött `queued` állapottal.
 3. A worker aszinkron módon feldolgozta a feladatot.
 4. A feladat állapotának újbóli lekérdezése.
+
+### Docker Compose – automatizált smoke teszt 
+
+A Docker image-ek gyorsítótár nélküli újraépítése után sikerült elindítani az összes szolgáltatást. Az újraépítés megoldotta az `appuser` felhasználó hiányával kapcsolatos indítási hibát.
+
+A teljes feldolgozási folyamat ellenőrzéséhez az alábbi parancsot futtattam:
+
+```bash
+python scripts/smoke.py
+```
+
+Eredmény:
+
+```text
+health: {'status': 'ok'}
+SMOKE OK
+id: 3
+status: completed
+result: words=3; characters=21; reversed=tset ekoms egroFeueuQ
+error: None
+```
+
+A teszt sikeresen ellenőrizte a feladat beküldését, feldolgozását és az eredmény lekérését.
+
+### Automatizált Pytest tesztek 
+
+A teszteket az API konténerén belül futtattam:
+
+```bash
+docker compose exec api python -m pytest -q -p no:cacheprovider
+```
+
+Eredmény:
+
+```text
+3 passed, 1 warning in 1.28s
+```
+
+Mindhárom teszt sikeresen lefutott. A Starlette függőségéhez kapcsolódó figyelmeztetés nem akadályozta a tesztek végrehajtását.
+
+### Prometheus ellenőrzése
+
+A Prometheus Targets felületén ellenőriztem az adatgyűjtés állapotát.
+
+- prometheus: UP
+- queueforge-api: UP
+- API scrape idő: 2,695 ms
+- Adatgyűjtési hiba: nincs
+
+A következő metrikát kérdeztem le:
+
+```promql
+queueforge_jobs_submitted_total
+```
+
+A lekérdezés eredménye 1 volt, amely megfelel a korábban beküldött tesztfeladatnak.
+
+Az ellenőrzés igazolja, hogy a Prometheus képes az alkalmazás metrikáinak gyűjtésére és lekérdezésére.
+
+
+### Grafana dashboard 
+
+A Grafanában a Prometheus adatforrás használatával létrehoztam a QueueForge Monitoring dashboardot.
+
+A dashboard két panelt tartalmaz:
+
+- Submitted Jobs – a beküldött feladatok száma.
+- API Status – az API metrikavégpontjának elérhetősége.
+
+Mindkét panel sikeresen megjelenítette a Prometheusból lekérdezett adatokat.
+
+A dashboard konfigurációját JSON formátumban exportáltam az observability/grafana-dashboard.json fájlba, így később másik Grafana környezetbe is importálható.
+
+### Adatbázismentés és visszaállítás 
+
+A PostgreSQL adatbázisról pg_dump segítségével tömörített mentést készítettem.
+
+A mentés épségének ellenőrzése:
+
+```text
+BACKUP OK
+```
+
+Az első visszaállítás során a PostgreSQL nem ismerte fel a pg_attver paramétert. Ellenőriztem a PostgreSQL-komponensek verzióit és az adatbázis rendszerkatalógusát.
+
+Az eredeti mentés megtartása mellett készítettem egy külön SQL-fájlt, amelyből eltávolítottam a hét problémás ALTER TABLE utasítást. A paraméter megjelenésének pontos oka nem derült ki.
+
+A javított mentést egy külön, üres tesztadatbázisba állítottam vissza.
+
+A visszaállítás eredménye:
+
+- Tábla és index létrehozása sikeres.
+- Mindhárom rekord visszaállítása sikeres.
+- A sequence értékének visszaállítása sikeres.
+- Az eredeti és a visszaállított tábla tartalma megegyezik.
+
+Az összehasonlítás eredménye:
+
+```text
+RESTORE OK
+```
+
+Az eredeti adatbázis a teszt során változatlan maradt.
