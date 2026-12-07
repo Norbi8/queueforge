@@ -7,5 +7,5 @@ useDefault = true
 description = "Known local-only PostgreSQL demo credential"
 condition = "AND"
 paths = ['''^k8s/base/secret\.yaml$''']
-regexTarget = "secret"
-regexes = ['''^bG9jYWwtb25seS1jaGFuZ2UtbWU=$''']
+regexTarget = "match"
+regexes = ['''bG9jYWwtb25seS1jaGFuZ2UtbWU=''']
