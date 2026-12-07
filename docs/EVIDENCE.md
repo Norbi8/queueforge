@@ -153,3 +153,54 @@ Az ellenőrzés eredménye:
 A dashboard konfigurációját JSON-formátumban exportáltam az `observability/grafana-dashboard.json` fájlba. A működésről képernyőképet is készítettem.
 
 ![Grafana dashboard](grafana-dashboard.png)
+
+## Reprodukálhatósági teszt
+
+A projekt reprodukálhatóságát egy külön könyvtárba klónozott
+repository segítségével ellenőriztem.
+
+A környezeti konfigurációt az .env.example fájlból hoztam létre.
+Az eredeti környezettel való portütközések elkerülése érdekében
+a tesztkörnyezetben az API a 18080-as, a Prometheus a 19090-es,
+a Grafana pedig a 13000-es portot használta.
+
+### Végrehajtott ellenőrzések
+
+- Docker Compose konfiguráció ellenőrzése: CONFIG OK.
+- API és Worker image-ek újraépítése: sikeres.
+- Új hálózat és volume-ok létrehozása: sikeres.
+- Mind a hat szolgáltatás elindítása: sikeres.
+- API, PostgreSQL és Redis állapota: healthy.
+
+### Smoke teszt
+
+A smoke tesztben a célportot 18080-ra módosítottam.
+
+Eredmény:
+
+- Health: ok
+- Job ID: 1
+- Status: completed
+- Result: words=3; characters=21; reversed=tset ekoms egroFeueuQ
+- Error: None
+
+### Automatizált tesztek
+
+A pytest futtatásának eredménye:
+
+3 passed, 1 warning in 1.52s
+
+A figyelmeztetés egy elavuló Starlette/AnyIO interfészhez kapcsolódik.
+
+### Következtetés
+
+A projekt frissen klónozott repositoryból sikeresen felépíthető
+és futtatható. Az alkalmazás teljes szövegfeldolgozási folyamata
+és az automatizált tesztek is sikeresen működtek.
+
+A teszt meglévő Docker Engine használatával történt, de külön
+konténerekkel, hálózattal és új volume-okkal. A build cache
+használata engedélyezett volt.
+
+A teszt végén a külön környezet mind a hat konténerét leállítottam.
+Az eredeti környezetet nem kellett leállítani vagy módosítani.
