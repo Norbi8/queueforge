@@ -126,3 +126,17 @@ RESTORE OK
 ```
 
 Az eredeti adatbázis a teszt során változatlan maradt.
+
+
+### Gitleaks biztonsági ellenőrzés
+
+A GitHub Actions keretében futtatott Gitleaks ellenőrzés két találatot jelzett a `k8s/base/secret.yaml` fájlban:
+
+- generic-api-key
+- kubernetes-secret-yaml
+
+A találatok a helyi demonstrációs PostgreSQL-jelszóhoz kapcsolódnak, amely nem éles környezethez tartozó hozzáférési adat.
+
+Megpróbáltam célzott kivételt létrehozni fingerprint, majd egyedi Gitleaks konfiguráció segítségével. Az ismételt CI-futtatások során ellenőriztem az eredményeket, azonban a találatok továbbra is megjelentek.
+
+A sikertelen kivételkezelést eltávolítottam, a biztonsági ellenőrzést pedig aktívan hagytam. A Security job jelenleg emiatt sikertelen.
