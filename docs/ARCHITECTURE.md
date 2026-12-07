@@ -37,3 +37,15 @@ A feladatok feldolgozása több komponens együttműködésével történik:
 4. A Worker lekéri és feldolgozza a feladatot.
 5. A feldolgozás során megtörténik a szöveg normalizálása, a szavak és karakterek számának meghatározása, valamint a szöveg megfordítása.
 6. A feldolgozás
+
+## Infrastruktúra- és konfigurációkezelési döntések
+
+A projekt helyi futtatási környezetét Docker Compose segítségével alakítottam ki. A szolgáltatások, hálózati kapcsolatok, környezeti változók és tartós adattárolás konfigurációja verziókövetett fájlokban található.
+
+A Kubernetes környezetben Helm és Kustomize segítségével határozható meg az alkalmazás kívánt állapota. Az Argo CD a Git repositoryban tárolt konfiguráció alapján végzi a szinkronizációt.
+
+A projekt nem igényel külön felhőalapú infrastruktúrát, ezért nem hoztam létre fizetős felhőszolgáltatásokat.
+
+Az OpenTofu konfiguráció a környezet és a példányszám paraméterezését szemlélteti. Az Ansible playbook egy helyi könyvtár deklaratív létrehozására mutat példát.
+
+Az OpenTofu és Ansible konfigurációkat nem teszteltem külön. A rendszer reprodukálhatósága elsősorban a Docker Compose és a Kubernetes telepítési konfigurációkra épül.
