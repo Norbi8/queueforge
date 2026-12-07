@@ -140,3 +140,16 @@ A találatok a helyi demonstrációs PostgreSQL-jelszóhoz kapcsolódnak, amely 
 Megpróbáltam célzott kivételt létrehozni fingerprint, majd egyedi Gitleaks konfiguráció segítségével. Az ismételt CI-futtatások során ellenőriztem az eredményeket, azonban a találatok továbbra is megjelentek.
 
 A sikertelen kivételkezelést eltávolítottam, a biztonsági ellenőrzést pedig aktívan hagytam. A Security job jelenleg emiatt sikertelen.
+
+### Grafana dashboard ellenőrzése
+
+A Grafana dashboard sikeresen megjelenítette a Prometheus által gyűjtött metrikákat.
+
+Az ellenőrzés eredménye:
+
+- API Status: UP
+- Submitted Jobs: 1
+
+A dashboard konfigurációját JSON-formátumban exportáltam az `observability/grafana-dashboard.json` fájlba. A működésről képernyőképet is készítettem.
+
+![Grafana dashboard](grafana-dashboard.png)
