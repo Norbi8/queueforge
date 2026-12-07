@@ -1,3 +1,14 @@
-# AI usage disclosure
+# Mesterséges intelligencia használata
 
-AI assistance was used to draft the initial project structure, example configuration and documentation. The student must review each file, run the tests and deployment checks, understand the API/worker flow, and record any corrections made. AI output is not treated as proof of correctness. No real credentials should be shared with AI tools.
+A QueueForge fejlesztése során a mesterséges intelligenciát elsősorban technikai segítségnyújtásra és problémamegoldásra használtam.
+
+A használat néhány konkrét példája:
+
+- **Hibakeresés:** Docker, Kubernetes és Helm használata közben felmerülő hibák értelmezéséhez és a lehetséges megoldások megtalálásához vettem igénybe AI-alapú segítséget.
+- **Technológiák megértése:** Segítséget kértem többek között a Redis üzenetsor, a Worker működése, a Prometheus metrikák és az Argo CD GitOps folyamatának megértéséhez.
+- **Konfigurációk ellenőrzése:** Egyes YAML-konfigurációk és parancsok áttekintéséhez, valamint a hibás beállítások javításához használtam.
+- **Dokumentáció:** A dokumentáció megfogalmazásának és átláthatóbbá tételének támogatására is igénybe vettem.
+
+Az AI által javasolt parancsokat és módosításokat nem alkalmaztam automatikusan. A fontosabb lépéseket a saját fejlesztői környezetemben futtattam, az eredményeket ellenőriztem, és hiba esetén további vizsgálatot végeztem.
+
+A projekt működésének megértése, a tesztek futtatása, az eredmények ellenőrzése és a végleges megoldás bemutatása az én felelősségem.

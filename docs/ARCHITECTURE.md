@@ -1,14 +1,39 @@
-# Architecture
+# Rendszerarchitektúra
 
-QueueForge accepts text-processing jobs through a FastAPI HTTP API. The API stores each job in PostgreSQL and pushes its identifier to Redis. A separate worker consumes the queue, normalizes the text, calculates word/character counts and a reversed-text result, then stores the result and final status in PostgreSQL.
+A QueueForge egy aszinkron szövegfeldolgozó alkalmazás, amely FastAPI-alapú HTTP API-n keresztül fogadja a feldolgozási feladatokat.
+
+A feladatok feldolgozása több komponens együttműködésével történik:
+
+- **FastAPI:** HTTP API-t biztosít a feladatok beküldéséhez és állapotuk lekérdezéséhez.
+- **PostgreSQL:** Tartósan tárolja a feladatokat, azok állapotát és a feldolgozás eredményét.
+- **Redis:** Üzenetsorként tárolja a feldolgozásra váró feladatok azonosítóit.
+- **Worker:** Lekéri a Redis sorából a feladatokat, elvégzi a szövegfeldolgozást, majd az eredményt és a végső állapotot elmenti a PostgreSQL adatbázisba.
+- **Prometheus:** A rendszer metrikáinak gyűjtésére szolgál.
+- **Grafana:** A monitoringadatok vizualizációját teszi lehetővé.
+
+## Működési folyamat
 
 ```text
-Client -> FastAPI -> PostgreSQL
-             |          ^
-             v          |
-            Redis -> Worker
+          Kliens
+             |
+             v
+          FastAPI
+          /     \
+         v       v
+    PostgreSQL  Redis
+         ^       |
+         |       v
+         +----- Worker
 
-Prometheus (starter config)     Grafana (dashboard UI)
+    Prometheus ---- API metrikák
+         |
+         v
+      Grafana
 ```
 
-This separation makes request handling quick while the worker performs processing asynchronously. PostgreSQL is the source of truth; Redis is a transient work queue.
+1. A kliens HTTP-kérésen keresztül beküld egy szövegfeldolgozási feladatot.
+2. A FastAPI elmenti a feladatot a PostgreSQL adatbázisba.
+3. A feladat azonosítója bekerül a Redis üzenetsorába.
+4. A Worker lekéri és feldolgozza a feladatot.
+5. A feldolgozás során megtörténik a szöveg normalizálása, a szavak és karakterek számának meghatározása, valamint a szöveg megfordítása.
+6. A feldolgozás

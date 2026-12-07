@@ -1,14 +1,45 @@
-# Backup and recovery exercise
+# Biztonsági mentés és visszaállítás
 
-## Backup
+Ez a dokumentum a QueueForge PostgreSQL adatbázisának biztonsági mentési és visszaállítási folyamatát ismerteti.
 
-Run `make backup`. The command exports the PostgreSQL database to a timestamped gzip file under `backups/`.
+## Biztonsági mentés
 
-## Restore
+A biztonsági mentés elkészítéséhez futtasd:
 
-1. Start the stack: `docker compose up -d`.
-2. Restore: `make restore FILE=backups/<backup-file>.sql.gz`.
-3. Verify: `docker compose exec db psql -U queueforge -d queueforge -c 'SELECT count(*) FROM jobs;'`.
-4. Run `make smoke` to submit and process a new job.
+```bash
+make backup
+```
 
-The restore procedure must be tested on the student's machine before submission; a documented command is not evidence until its output is captured.
+A parancs exportálja a PostgreSQL adatbázis tartalmát, majd egy időbélyeggel ellátott, gzip formátumú fájlba tömöríti azt a `backups/` könyvtárban.
+
+## Visszaállítás
+
+Az adatbázis visszaállításának lépései:
+
+1. Indítsd el a Docker Compose környezetet:
+
+   ```bash
+   docker compose up -d
+   ```
+
+2. Állítsd vissza az adatbázist a kiválasztott biztonsági mentésből:
+
+   ```bash
+   make restore FILE=backups/<backup-file>.sql.gz
+   ```
+
+3. Ellenőrizd az adatbázis tartalmát:
+
+   ```bash
+   docker compose exec db psql -U queueforge -d queueforge -c 'SELECT count(*) FROM jobs;'
+   ```
+
+4. Futtasd a smoke tesztet egy új feladat beküldésével és feldolgozásával:
+
+   ```bash
+   make smoke
+   ```
+
+## Ellenőrzési követelmény
+
+A visszaállítási eljárást a beadás előtt a hallgató saját környezetében is tes

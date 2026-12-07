@@ -1,12 +1,32 @@
-# SLI / SLO
+# Szolgáltatási szint mutatók és célkitűzések (SLI / SLO)
 
-## Service-level indicators
-- **Availability SLI:** successful `/health` HTTP responses divided by all `/health` requests during the measurement window.
-- **Submission SLI:** accepted `POST /jobs` requests (HTTP 201) divided by all valid submission attempts.
-- **Processing SLI:** jobs reaching `completed` divided by all jobs submitted in the same window.
+Ez a dokumentum a QueueForge rendszer megbízhatóságának és teljesítményének mérésére szolgáló mutatókat, valamint az elvárt célértékeket ismerteti.
 
-## Initial objectives for the course demo
-- Availability SLO: at least 99% over a 7-day observation window.
-- Processing SLO: at least 95% of accepted jobs complete within 60 seconds under light test load.
+## Szolgáltatási szint mutatók (SLI)
 
-The API exposes `queueforge_jobs_submitted_total` at `/metrics`. The current Prometheus starter configuration scrapes this endpoint. These are demonstration targets; collect real measurements before claiming they were met.
+- **Rendelkezésre állás (Availability SLI):** A mérési időszak alatt sikeres `/health` HTTP-válaszok aránya az összes `/health` kéréshez viszonyítva.
+
+- **Feladatbeküldés (Submission SLI):** A sikeresen elfogadott `POST /jobs` kérések (HTTP 201) aránya az összes érvényes feladatbeküldési kísérlethez viszonyítva.
+
+- **Feldolgozás (Processing SLI):** A `completed` állapotba kerülő feladatok aránya az adott mérési időszakban beküldött összes feladathoz viszonyítva.
+
+## Kezdeti szolgáltatási szint célkitűzések (SLO)
+
+A kurzus keretében bemutatott rendszer kezdeti célértékei:
+
+| Mutató | Célérték |
+|---|---|
+| Rendelkezésre állás | Legalább 99% egy 7 napos megfigyelési időszak alatt |
+| Feldolgozás | Az elfogadott feladatok legalább 95%-a 60 másodpercen belül fejeződjön be, alacsony tesztterhelés mellett |
+
+## Prometheus metrikák
+
+Az API a `/metrics` végponton teszi elérhetővé a `queueforge_jobs_submitted_total` metrikát, amely a beküldött feladatok számát követi.
+
+A Prometheus jelenlegi alapkonfigurációja ezt a végpontot 15 másodpercenként kérdezi le.
+
+## Megjegyzések
+
+A dokumentumban szereplő SLO-értékek kezdeti célkitűzések, nem ténylegesen mért eredmények.
+
+A célértékek teljesülését csak megfelelő mérési időszak és valós mérési adatok alapján lehet igazolni. A beadandóban nem szabad teljesített célként feltüntetni őket, amíg a szükséges mérések nem történtek meg.

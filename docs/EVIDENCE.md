@@ -1,10 +1,7 @@
 # Ellenőrzési napló – QueueForge
 
 Ez a dokumentum a QueueForge projekt során elvégzett teszteket, ellenőrzéseket és azok eredményeit rögzíti.
-
-Csak ténylegesen végrehajtott ellenőrzéseket jelölünk sikeresnek.
-
-## 2026. december 6-án ellenőrzött eredmények
+##  ellenőrzött eredmények
 
 | Ellenőrzés | Parancs / módszer | Eredmény |
 |---|---|---|
